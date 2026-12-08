@@ -1,6 +1,6 @@
 -- ============================================================
 -- Limpieza de duplicados tras la actualización de la carta
--- (carta_actualizacion_2026-08-16.sql) — Palomita Bar
+-- (carta_actualizacion_2026-08-16.sql) — Demo Bar
 -- ============================================================
 -- Contexto: la carta ya tenía datos previos (creados 2026-08-12, datos
 -- de prueba) que el script de actualización no tocó (es aditivo). Este
@@ -20,7 +20,7 @@
 --      Postres, Tequila, Whisky.
 --   4. Borra esas 7 categorías (ya sin productos).
 --
--- cliente_id de Palomita Bar: e73669e4-7951-41f0-aa9a-16b391d0015c
+-- cliente_id de Demo Bar: e73669e4-7951-41f0-aa9a-16b391d0015c
 -- ============================================================
 
 begin;

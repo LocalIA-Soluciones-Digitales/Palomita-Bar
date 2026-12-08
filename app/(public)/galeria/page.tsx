@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Galería",
-  description: "Galería de fotos de Palomita Bar, Barakaldo.",
+  description: "Galería de fotos del local y la carta.",
 };
 
 const PHOTOS = [
@@ -25,7 +25,7 @@ export default function GaleriaPage() {
       <h1 className="mt-4 font-display text-5xl text-noche-ink">En imágenes</h1>
       <p className="mt-4 max-w-lg text-noche-ink-muted">
         Ambiente de referencia mientras preparamos el reportaje fotográfico
-        real de Palomita: local y carta.
+        del local y la carta.
       </p>
 
       <div className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-3">

@@ -1,4 +1,4 @@
--- Ingredientes y valores nutricionales genéricos para toda la carta de Palomita Bar.
+-- Ingredientes y valores nutricionales genéricos para toda la carta de Demo Bar.
 -- Ninguno de los 245 productos tenía ingredientes ni macros (verificado antes de este
 -- script). Se rellenan con valores genéricos y realistas para platos/bebidas habituales
 -- de bar-restaurante (no son análisis de laboratorio del producto real), a la espera de

@@ -1,5 +1,5 @@
 -- ============================================================
--- Actualización completa de la carta — Palomita Bar
+-- Actualización completa de la carta — Demo Bar
 -- Generado a partir de las fotos de la carta física (2026-08-16).
 -- ============================================================
 --
@@ -15,7 +15,7 @@
 --      SELECT * FROM restaurant.productos LIMIT 1;
 --    y ajusta nombres de columna si difieren.
 --
--- 2. El cliente_id de Palomita Bar (e73669e4-7951-41f0-aa9a-16b391d0015c,
+-- 2. El cliente_id de Demo Bar (e73669e4-7951-41f0-aa9a-16b391d0015c,
 --    obtenido de la tabla clientes por su site_key) ya está puesto abajo.
 --
 -- 3. Es idempotente: usa NOT EXISTS por nombre+categoría, así que se

@@ -39,7 +39,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:h-20">
         <Link href="/" className="flex items-center gap-2.5 leading-tight">
           <Image
-            src="/images/logo-palomita.png"
+            src="/images/logo.png"
             alt=""
             width={94}
             height={80}
@@ -50,7 +50,7 @@ export function Header() {
             <span
               className={`block font-display text-xl tracking-wide transition-colors ${overPhoto ? "text-white" : "text-noche-ink"}`}
             >
-              Palomita Bar
+              {SITE.name}
             </span>
             <span
               className={`block text-[10px] uppercase tracking-widest2 transition-colors ${overPhoto ? "text-white/70" : "text-noche-ink-muted"}`}
@@ -93,7 +93,7 @@ export function Header() {
             href={SITE.instagram.url}
             target="_blank"
             rel="noreferrer"
-            aria-label="Instagram de Palomita Bar"
+            aria-label={`Instagram de ${SITE.name}`}
             className={`transition-colors hover:text-noche-primary ${overPhoto ? "text-white/70" : "text-noche-ink-muted"}`}
           >
             <InstagramIcon className="h-5 w-5" />

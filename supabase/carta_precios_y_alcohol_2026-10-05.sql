@@ -2,7 +2,7 @@
 --
 -- 1. Precios ESTIMADOS (no había fuente con el precio actual): se toma el
 --    producto más parecido de la carta y la carta de 2023 publicada en la web
---    antigua (Carta-palomita-final.pdf). Regla de tarifas de la carta:
+--    antigua (PDF de la carta). Regla de tarifas de la carta:
 --    barra = salón = precio base; terraza = salón + 0,10 €. Revisar con el bar.
 --      Ebi in Blanket 13,50 (en 2023 costaba lo mismo que Sake to Cate; los
 --        rolls equivalentes hoy están en 13,50–14,00)

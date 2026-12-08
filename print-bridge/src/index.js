@@ -72,7 +72,7 @@ function construirTicketComanda(printer, pedido, items, etiquetaDestino) {
   printer.clear();
   printer.alignCenter();
   printer.bold(true);
-  printer.println("PALOMITA BAR");
+  printer.println((process.env.NOMBRE_NEGOCIO || "DEMO BAR").toUpperCase());
   printer.bold(false);
   printer.drawLine();
 

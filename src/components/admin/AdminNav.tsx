@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SITE } from "@/lib/constants";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
@@ -98,7 +99,7 @@ export function AdminNav({ role }: { role: AdminRole }) {
           ) : null}
         </div>
       ) : (
-        <span className="mr-4 font-display text-lg text-noche-ink">Palomita</span>
+        <span className="mr-4 font-display text-lg text-noche-ink">{SITE.name}</span>
       )}
 
       {links.map((link) => {

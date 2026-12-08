@@ -41,7 +41,7 @@ export function AmbienceSection({ images }: { images: string[] }) {
             >
               <Image
                 src={src}
-                alt={`Ambiente de Palomita Bar ${index + 1}`}
+                alt={`Ambiente del bar ${index + 1}`}
                 fill
                 sizes="(min-width: 640px) 25vw, 50vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-110"

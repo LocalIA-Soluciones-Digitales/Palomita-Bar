@@ -1,4 +1,4 @@
-# Palomita Bar — Arquitectura
+# Demo Bar (web + software de gestión para restaurantes) — Arquitectura
 
 Estado: **Fases 0 a 9 completadas.** Quedan acciones puntuales de Fase 10 (dominio propio,
 cuenta de Stripe real) que son decisiones/credenciales del usuario, detalladas en §10.
@@ -15,11 +15,11 @@ admin (§8). Verificación funcional (Fase 9) ejecutada contra la base de datos 
 
 ## 1. Resumen ejecutivo
 
-Palomita Bar es un tenant nuevo dentro de la infraestructura Supabase compartida de LocalIA
+La demo es un tenant nuevo dentro de la infraestructura Supabase compartida de LocalIA
 (proyecto `LocalIA-Soluciones-Digitales`, ref `ukhfaphloxlszomccgde`). LocalIA **ya tiene**
 un sistema multi-tenant real en producción, usado hoy por otro cliente (`Pescados y Mariscos
 Arrantza`, tienda de pescado con pedido a domicilio/recogida). No se crea una base de datos
-nueva ni un mecanismo de tenants nuevo: Palomita se da de alta como una fila más en la tabla
+nueva ni un mecanismo de tenants nuevo: la demo se da de alta como una fila más en la tabla
 `clientes` existente y reutiliza el patrón `cliente_id` + `site_key` + funciones RPC.
 
 Lo que existe hoy **encaja parcialmente**: el patrón de aislamiento multi-tenant, RLS,
@@ -31,10 +31,10 @@ no representan un pedido en mesa con estados de cocina y Stripe.
 **Enfoque de plataforma, no solo de este proyecto.** LocalIA va a seguir dando de alta
 clientes con modelos de negocio distintos sobre esta misma base de datos. Seguir añadiendo
 tablas al schema `public` con nombres cada vez más específicos para evitar chocar con las de
-otros clientes (`productos_carta`, `pedidos_mesa`...) no escala. El plan de datos de Palomita
+otros clientes (`productos_carta`, `pedidos_mesa`...) no escala. El plan de datos de la demo
 (§4) organiza esto de raíz: `public` se queda como el **núcleo de la plataforma** (tenants,
 usuarios, funciones de aislamiento, tablas realmente genéricas) y cada modelo de negocio vive
-en su propio **schema de Postgres** dentro de la misma base de datos — para Palomita, el
+en su propio **schema de Postgres** dentro de la misma base de datos — para la demo, el
 schema `restaurant`, reutilizable tal cual por cualquier bar/restaurante futuro. Sigue siendo
 una única base de datos centralizada; lo que cambia es que un cliente nuevo nunca puede
 colisionar con el esquema de otro, sin necesidad de convenciones de nombres ad-hoc. Cero
@@ -52,7 +52,7 @@ colisionar con el esquema de otro, sin necesidad de convenciones de nombres ad-h
 | Credenciales Git para GitHub | **No se encontró ninguna credencial cacheada** (Windows Credential Manager sin entradas `git:https://github.com`, sin `GH_TOKEN`/`GITHUB_TOKEN` en el entorno). El push probablemente pedirá autenticación interactiva, que este entorno no puede completar. |
 | Node.js / npm | **No instalados** en esta máquina (ni en Git Bash ni en PowerShell). No se puede ejecutar `npm install`, build, lint ni tests localmente todavía. |
 | Vercel | Cuenta conectada solo tiene el team personal `edortadossantos-projects` (`team_q6SQ30xGmr4Hs1zUpdSmwhXz`). No existe (o no es visible) un team/organización llamado "LocalIA Soluciones Digitales". No relevante ahora mismo (el usuario ha pedido posponer el despliegue a Vercel), pero habrá que resolverlo antes de la Fase 10. |
-| Proyecto hermano de referencia | `C:\Users\edossantos\Pescados-Mariscos-Arrantza` — cliente real de LocalIA sobre la misma Supabase. Usa Vite + React + TS (no Next.js), Tailwind, i18n es/eu, Cloudflare Turnstile, y **toda su escritura a base de datos pasa por funciones RPC `SECURITY DEFINER`** (nunca INSERT/UPDATE directo desde el cliente). Ese patrón de "nunca confiar en el cliente, todo pasa por una función que resuelve el tenant desde `site_key`" es exactamente el que pide el prompt (regla 60) y se reutiliza para Palomita. |
+| Proyecto hermano de referencia | `C:\Users\edossantos\Pescados-Mariscos-Arrantza` — cliente real de LocalIA sobre la misma Supabase. Usa Vite + React + TS (no Next.js), Tailwind, i18n es/eu, Cloudflare Turnstile, y **toda su escritura a base de datos pasa por funciones RPC `SECURITY DEFINER`** (nunca INSERT/UPDATE directo desde el cliente). Ese patrón de "nunca confiar en el cliente, todo pasa por una función que resuelve el tenant desde `site_key`" es exactamente el que pide el prompt (regla 60) y se reutiliza para la demo. |
 
 **Bloqueos identificados (no puedo resolverlos por mi cuenta):**
 1. **Push a GitHub**: sin `gh` ni credenciales cacheadas, necesito que el usuario autentique (`gh auth login`, o un Personal Access Token, o que haga el primer push manualmente) para poder subir el repo.
@@ -89,10 +89,10 @@ mi_cliente_id() → uuid                              -- SECURITY DEFINER, STABL
 - **Lectura pública**: el frontend nunca hace `SELECT` directo sobre `productos`/`pedidos` (RLS no tiene política para `anon` en esas tablas). Todo pasa por RPC `SECURITY DEFINER` que reciben `site_key`, resuelven el `cliente_id` en servidor y filtran internamente. Ej: `get_productos_publico(p_site_key)`.
 - **Escritura pública**: igual, vía RPC (`crear_pedido`, `crear_resena`, `crear_newsletter_subscriber`, `crear_error_log`, `registrar_visita`), todas resolviendo `cliente_id` desde `site_key` dentro de la función, nunca desde un parámetro `tenant_id` directo.
 - **Panel admin (`authenticated`)**: políticas RLS `is_developer() OR cliente_id = mi_cliente_id()` en SELECT/INSERT/UPDATE/DELETE. Esto ya es exactamente el patrón SUPER_ADMIN / TENANT_ADMIN que pide la sección 37 del brief.
-- El aviso del linter de seguridad ("las funciones SECURITY DEFINER son ejecutables por `anon`") es **el diseño intencionado**, no un fallo: es la única vía de acceso público y cada función resuelve el tenant server-side. Se mantiene igual para Palomita.
+- El aviso del linter de seguridad ("las funciones SECURITY DEFINER son ejecutables por `anon`") es **el diseño intencionado**, no un fallo: es la única vía de acceso público y cada función resuelve el tenant server-side. Se mantiene igual para la demo.
 
 Esto confirma exactamente lo que pedía el prompt: no hay que inventar un sistema de tenants
-nuevo, hay que dar de alta a Palomita como fila en `clientes` y seguir el mismo patrón de
+nuevo, hay que dar de alta a la demo como fila en `clientes` y seguir el mismo patrón de
 `site_key` + RPC.
 
 ### 3.3 Extensiones relevantes ya instaladas
@@ -117,13 +117,13 @@ infraestructura nueva: sigue siendo un único proyecto Supabase, una única base
 Postgres, un único `clientes` como registro de tenants.
 
 ### 4.1 `public` — núcleo de la plataforma (se reutiliza tal cual, cero cambios de esquema)
-- `clientes` — Palomita es una fila nueva (`INSERT`, no `ALTER`): `slug = 'palomita-bar'`, `tipo_proyecto = 'web'`. Exactamente para esto existe la tabla.
-- `usuarios_negocio` — staff de Palomita se da de alta con `INSERT` usando `rol = 'gestion'`, el único valor que el `CHECK` permite hoy. **No hace falta ampliar ese `CHECK`**: las políticas RLS auditadas (`is_developer() OR cliente_id = mi_cliente_id()`) no leen el valor de `rol`, solo `cliente_id`. Si más adelante hace falta distinguir permisos (p. ej. cocina no debería ver `/admin/ventas`), se resuelve con una tabla nueva `staff_permisos`, no ampliando este `CHECK`.
+- `clientes` — la demo es una fila nueva (`INSERT`, no `ALTER`): `slug = 'demo-bar'`, `tipo_proyecto = 'web'`. Exactamente para esto existe la tabla.
+- `usuarios_negocio` — staff de la demo se da de alta con `INSERT` usando `rol = 'gestion'`, el único valor que el `CHECK` permite hoy. **No hace falta ampliar ese `CHECK`**: las políticas RLS auditadas (`is_developer() OR cliente_id = mi_cliente_id()`) no leen el valor de `rol`, solo `cliente_id`. Si más adelante hace falta distinguir permisos (p. ej. cocina no debería ver `/admin/ventas`), se resuelve con una tabla nueva `staff_permisos`, no ampliando este `CHECK`.
 - `resenas`, `newsletter_subscribers`, `settings`, `visits`, `error_logs` — mismo esquema, mismo patrón RPC, sin cambios.
 - Los helpers `cliente_id_from_site_key()`, `mi_cliente_id()`, `is_developer()` y el patrón de políticas RLS `is_developer() OR cliente_id = mi_cliente_id()` — se invocan desde cualquier schema (Postgres permite llamadas cross-schema sin restricción), no se modifican.
 
 ### 4.2 No se toca en absoluto
-- `public.productos`, `public.pedidos` y sus `_backup_20260810`: cero `ALTER`, cero lectura/escritura desde el código de Palomita. Siguen siendo exclusivamente de Arrantza y de su vertical (catálogo + pedido a domicilio/recogida).
+- `public.productos`, `public.pedidos` y sus `_backup_20260810`: cero `ALTER`, cero lectura/escritura desde el código de la demo. Siguen siendo exclusivamente de Arrantza y de su vertical (catálogo + pedido a domicilio/recogida).
 
 ### 4.3 Schema nuevo `restaurant` — vertical "pedido en mesa" (reutilizable por cualquier bar/restaurante futuro)
 ```sql
@@ -151,10 +151,10 @@ Todo lo anterior ya está en el proyecto Supabase compartido:
 - Schema `restaurant` con las 9 tablas, índices y RLS descritos arriba.
 - Trigger de validación de transiciones de estado.
 - Funciones RPC públicas: `get_categorias_publica`, `get_carta_publica`, `validar_mesa`, `crear_pedido_restaurant`, `get_pedido_publico` (todas `SECURITY DEFINER`, resuelven el tenant desde `site_key`, nunca confían en `producto_id`/precio/mesa enviados sin validar contra `restaurant.*`).
-- Palomita dada de alta en `public.clientes` (`slug = 'palomita-bar'`).
+- Demo dada de alta en `public.clientes` (`slug = 'demo-bar'`).
 - Carta sembrada en `restaurant.categorias`/`restaurant.productos` con el contenido real del PDF (14 categorías, ~35 productos) y una mesa de prueba (`numero = 1`).
 - `get_advisors` (security) revisado tras aplicar: **sin hallazgos nuevos** más allá del mismo patrón ya aceptado (funciones `SECURITY DEFINER` ejecutables por `anon`, que es el diseño intencionado — ver §3.4).
-- `site_key` de Palomita y credenciales públicas guardadas en `.env.local` (no commiteado).
+- `site_key` de la demo y credenciales públicas guardadas en `.env.local` (no commiteado).
 
 Pendiente y fuera de alcance de esta fase: conectar el frontend Next.js a estas funciones (Fase 4), dashboard de cocina con Realtime (Fase 5), Stripe Checkout + webhook (Fase 6), panel de administración (Fase 7).
 
@@ -165,7 +165,7 @@ Pendiente y fuera de alcance de esta fase: conectar el frontend Next.js a estas 
 Next.js 15 (App Router) + TypeScript + Tailwind CSS, tal como pide el brief. Nota: el
 proyecto hermano (Arrantza) usa Vite + React SPA, no Next.js — es una referencia de
 convenciones (RPC-first, i18n, RLS), no un mandato de framework. Next.js está justificado
-aquí porque Palomita necesita lógica de servidor real (validación de precios, webhook de
+aquí porque la demo necesita lógica de servidor real (validación de precios, webhook de
 Stripe, realtime de cocina) que el brief pide explícitamente resolver con Route Handlers de
 Next.js en Vercel.
 
@@ -210,7 +210,7 @@ build time:
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://ukhfaphloxlszomccgde.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_CalLFpdGIixVv0fV3ic62w_fUH9qLqK
-NEXT_PUBLIC_PALOMITA_SITE_KEY=5a3f0cfb-a01a-4f52-a74e-71dd45c90c52
+NEXT_PUBLIC_SITE_KEY=5a3f0cfb-a01a-4f52-a74e-71dd45c90c52
 NEXT_PUBLIC_SITE_URL=https://palomita-bar.vercel.app
 ```
 
@@ -219,7 +219,7 @@ NEXT_PUBLIC_SITE_URL=https://palomita-bar.vercel.app
 §10). Además de las 4 de arriba, ahora también hacen falta en Vercel:
 
 ```
-NEXT_PUBLIC_PALOMITA_CLIENTE_ID=e73669e4-7951-41f0-aa9a-16b391d0015c
+NEXT_PUBLIC_CLIENTE_ID=e73669e4-7951-41f0-aa9a-16b391d0015c
 SUPABASE_SERVICE_ROLE_KEY=<sacar del dashboard de Supabase, Project Settings > API>
 STRIPE_SECRET_KEY=<de Stripe, modo test para empezar>
 STRIPE_WEBHOOK_SECRET=<de Stripe, al configurar el endpoint del webhook>
@@ -252,7 +252,7 @@ NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=<de Stripe>
   reconoce el email `edortadossantos@gmail.com` y la cuenta `admin@developers.local` como
   super-admin de LocalIA con acceso a todos los tenants — esta última ya existe y se usó esta
   semana en el proyecto de Arrantza. Cualquiera de las dos sirve para entrar en
-  `/admin/cocina` de Palomita sin dar de alta nada en `usuarios_negocio`.
+  `/admin/cocina` de la demo sin dar de alta nada en `usuarios_negocio`.
 - `get_pedidos_cocina()` / `avanzar_pedido_cocina(pedido_id, nuevo_estado)`: RPC nuevas en
   `public`, `SECURITY INVOKER` (no `DEFINER`) — se ejecutan como el usuario autenticado, así
   que las políticas RLS de `restaurant.pedidos`/`pedido_items` ya existentes hacen todo el
@@ -267,10 +267,10 @@ NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=<de Stripe>
   cada 5s a `get_pedido_publico` mientras el pedido no esté en un estado final. Es una
   simplificación consciente, no una limitación técnica de fondo.
 
-## 9. Datos de contacto públicos (verificados desde el PDF de la carta, sin inventar nada)
-- Dirección: Gernikako Arbola Etorbidea 6A, 48902 Barakaldo, Bizkaia.
-- Teléfono: +34 686 53 03 10.
-- Instagram: @palomita_bar.
+## 9. Datos de contacto públicos (ficticios — proyecto de demostración)
+- Todos los datos del negocio (nombre, NIF, dirección, teléfono, Instagram) son ficticios y
+  viven en `SITE` (`src/lib/constants.ts`); para adaptar la demo a un restaurante real basta con
+  cambiar ese objeto.
 - Horarios: no confirmados en ninguna fuente auditada — editable desde `/admin/configuracion` (ver §11), se muestra en `/contacto` en cuanto se rellene.
 
 ## 10. Fase 6 — Stripe (aplicado, falta credenciales reales)
@@ -306,7 +306,7 @@ redirección del navegador**.
 3. En el dashboard de Stripe, crear un endpoint de webhook apuntando a
    `https://palomita-bar.vercel.app/api/stripe/webhook`, evento `checkout.session.completed`,
    y copiar el *signing secret* a `STRIPE_WEBHOOK_SECRET` en Vercel.
-4. Añadir también `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`) y `NEXT_PUBLIC_PALOMITA_CLIENTE_ID` (ver §7).
+4. Añadir también `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`) y `NEXT_PUBLIC_CLIENTE_ID` (ver §7).
 5. Redeploy.
 
 Sin esto, "pagar en local" sigue funcionando perfectamente — solo "pagar online" queda a
@@ -315,7 +315,7 @@ medias hasta que se configure.
 ## 11. Fase 7 — Administración (aplicado)
 
 Todo bajo `/admin`, protegido por el mismo `Supabase Auth` de la Fase 5 (`is_developer()` o
-un futuro `usuarios_negocio` específico de Palomita):
+un futuro `usuarios_negocio` específico de la demo):
 
 - **`/admin/carta`**: productos y categorías, agrupados en una sola pantalla con dos pestañas.
   - Pestaña **Categorías**: alta/edición/borrado. El `slug` se genera automáticamente del
@@ -337,14 +337,14 @@ un futuro `usuarios_negocio` específico de Palomita):
 
 No manual aquí: funciona con la misma sesión de `/admin/cocina`.
 
-### 11.1 Cuenta propia de Palomita (no LocalIA)
+### 11.1 Cuenta propia de la demo (no LocalIA)
 
 Hasta ahora `/admin` solo se podía usar con `admin@developers.local` (o el email personal del
 usuario), la cuenta interna de LocalIA que `is_developer()` reconoce con acceso a **todos**
-los tenants. Se creó una cuenta específica de Palomita (`palomita@bar.local`) y se vinculó en
+los tenants. Se creó una cuenta específica de la demo (`demo@bar.local`) y se vinculó en
 `usuarios_negocio` a su `cliente_id`. Al no ser una cuenta `is_developer()`, la RLS
 (`is_developer() OR cliente_id = mi_cliente_id()`) la deja exactamente en el mismo sitio que
-a cualquier `TENANT_ADMIN`: solo ve y puede editar los datos de Palomita, nunca los de otro
+a cualquier `TENANT_ADMIN`: solo ve y puede editar los datos de la demo, nunca los de otro
 tenant futuro. Pensada como cuenta de pruebas por ahora (contraseña simple) — cuando el bar
 tenga usuarios definitivos, cambiar la contraseña desde el dashboard de Supabase
 (Authentication → Users) o dar de alta cuentas nuevas y vincularlas del mismo modo.
@@ -358,12 +358,12 @@ tenga usuarios definitivos, cambiar la contraseña desde el dashboard de Supabas
 - **Hallazgo real, corregido**: `get_categorias_admin()`, `get_productos_admin()`,
   `get_mesas_admin()`, `get_ventas_hoy_admin()` y las mutaciones de admin no filtraban por
   `cliente_id` — se apoyaban solo en la RLS. Para un `TENANT_ADMIN` normal (`mi_cliente_id()`)
-  eso ya bastaba, pero `is_developer()` (la cuenta que usa el panel de Palomita) **ve todos los
-  tenants por diseño**, así que sin el filtro, el panel de Palomita habría mostrado — y
+  eso ya bastaba, pero `is_developer()` (la cuenta que usa el panel de la demo) **ve todos los
+  tenants por diseño**, así que sin el filtro, el panel de la demo habría mostrado — y
   permitido editar o borrar — datos de cualquier otro tenant futuro que reutilizara el schema
   `restaurant`. Corregido añadiendo `p_cliente_id` explícito a las 8 funciones afectadas y
   comprobando pertenencia al tenant también en los `UPDATE`/`DELETE`, no solo en el `INSERT`.
-  Con un solo tenant activo (Palomita) en `restaurant` hoy, no era explotable todavía, pero sí
+  Con un solo tenant activo (la demo) en `restaurant` hoy, no era explotable todavía, pero sí
   lo habría sido en cuanto se diera de alta un segundo cliente con el mismo modelo de negocio.
 - Confirmado que `marcar_pedido_pagado` (la función que marca un pago como cobrado) no aparece
   en ningún advisor como ejecutable por `anon`/`authenticated` — solo `service_role`.
@@ -408,9 +408,7 @@ Aplicado:
   producción a fecha de hoy. Vercel ya da logs/analytics básicos sin configuración adicional.
 
 Pendiente, son decisiones/acciones del usuario, no código:
-- **Dominio propio**: `palomitabar.es` era el dominio anterior del bar y ya no es suyo (hoy
-  sirve páginas de casinos/apuestas); no debe enlazarse desde ningún sitio. Los valores por
-  defecto de `NEXT_PUBLIC_SITE_URL` apuntan a `https://palomita-bar.vercel.app`. Si se compra
+- **Dominio propio**: Si no se define `NEXT_PUBLIC_SITE_URL`, el código usa `http://localhost:3000`. Si se compra
   un dominio nuevo, añadirlo en Vercel → Domains y actualizar esa variable.
 - **Cuenta de Stripe real** (ver §10).
 - La organización "LocalIA Soluciones Digitales" no existe (o no es visible) en Vercel — el
@@ -424,7 +422,7 @@ Pendiente, son decisiones/acciones del usuario, no código:
 |---|---|
 | 0-5 | Ya resueltas (variables de Supabase en Vercel, ya añadidas). |
 | 6 (Stripe) | **Sí** — cuenta de Stripe, 3 claves + configurar el webhook en su dashboard (ver §10). |
-| 7 (Admin) | Ya resuelto — cuenta propia de Palomita creada y vinculada (ver §11.1); cambiar su contraseña cuando pase de pruebas a uso real. |
+| 7 (Admin) | Ya resuelto — cuenta propia de la demo creada y vinculada (ver §11.1); cambiar su contraseña cuando pase de pruebas a uso real. |
 | 8 (Seguridad) | No. |
 | 9 (Testing) | No. |
 | 10 (Producción) | Opcional — dominio propio y decidir si mover el proyecto a una organización de Vercel de LocalIA (ver §14). |
@@ -566,7 +564,7 @@ Sigue pendiente (ver limitación conocida en §16.3): pulir el mensaje cuando el
 
 ## 19. TicketBAI / Batuz — scaffold (2026-08-24, **no activo**)
 
-Palomita Bar SL (Barakaldo, Bizkaia) está obligada a TicketBAI, pero hasta hoy el proyecto no
+el negocio (Bizkaia) está obligada a TicketBAI, pero hasta hoy el proyecto no
 tenía nada de esto (verificado por grep exhaustivo del repo antes de empezar). Se ha construido
 el módulo completo salvo dos piezas que dependen de recursos que el usuario todavía no tiene:
 certificado digital de la SL y confirmación del endpoint de envío a Batuz/LROE. Documentación
@@ -580,7 +578,7 @@ completa en `src/lib/ticketbai/README.md` — resumen aquí:
 - **Apagado por defecto**: `TICKETBAI_ENABLED` (no puesto en `.env.example`) hace que
   `emitirFacturaTicketBai()` sea un no-op — el ticket se imprime exactamente igual que antes de
   esta fase, sin identificativo ni QR.
-- **Lo que falta para operar de verdad**: certificado digital de Palomita Bar SL (firma
+- **Lo que falta para operar de verdad**: certificado digital de el negocio (firma
   XAdES-BES, `src/lib/ticketbai/firma.ts` lanza un error a propósito hasta entonces — no tenía
   sentido escribir una firma sin poder probarla), confirmar el endpoint de envío a Batuz/LROE
   (`envio.ts`, no implementado), número de alta-inscripción del registro de software TBAI, y
@@ -602,21 +600,15 @@ completa en `src/lib/ticketbai/README.md` — resumen aquí:
 - **Idempotencia**: "Imprimir cuenta" en `/admin` es una vista previa que se puede pulsar varias
   veces antes de liberar la mesa; TicketBAI prohíbe reemitir una factura ya generada, así que
   un reintento reutiliza la factura existente y el ticket se marca `*** DUPLICADO ***`.
-- **Convivencia con el TPV físico actual** (2026-08-29): Palomita Bar va a sustituir su TPV
+- **Convivencia con el TPV físico actual** (2026-08-29): El negocio va a sustituir su TPV
   actual (que ya usa TicketBAI) por este sistema, pero con un periodo en el que ambos
   funcionarán en paralelo — incluso con capacidad de volver al TPV antiguo si el nuevo falla.
   Esto no necesita ningún acoplamiento entre los dos sistemas: TicketBAI está diseñado para que
   cada dispositivo/software mantenga su propia cadena de encadenamiento y su propia serie, así
-  que basta con que no compartan serie. El usuario compartió un ticket real del TPV actual (y
-  la comprobación de su QR en batuz.eus): confirma el formato exacto del identificativo TBAI
-  que ya genera `identificador.ts`, y revela que el TPV actual factura con la serie `FSE11` —
-  por eso `TICKETBAI_SERIE` pasó de `A` a `WEB` por defecto (ver
-  `src/lib/ticketbai/README.md`). El mismo ticket muestra dos discrepancias sin resolver
-  (razón social "Bar Palomita" vs. "Palomita Bar", teléfono `622598712` vs. el de la web) que
-  no se han tocado en `constants.ts` sin confirmación del usuario.
+  que basta con que no compartan serie. `TICKETBAI_SERIE` usa `WEB` por defecto para no coincidir con la serie del TPV físico.
 
 **Manual, imprescindible antes de activar `TICKETBAI_ENABLED=true`:**
-1. Certificado digital de Palomita Bar SL e implementar la firma real en `firma.ts`.
+1. Certificado digital de el negocio e implementar la firma real en `firma.ts`.
 2. Inscribirse en el registro de software TBAI de cualquiera de las tres Haciendas Forales y
    rellenar `TICKETBAI_LICENCIA`/`TICKETBAI_ENTIDAD_DESARROLLADORA_NIF`.
 3. Confirmar y completar el envío a Batuz/LROE en `envio.ts`.

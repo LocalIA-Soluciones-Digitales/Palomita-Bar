@@ -20,7 +20,7 @@ export function AboutSection({ image }: { image: string | null }) {
             <div className="relative h-full w-full overflow-hidden rounded-lg">
               <Image
                 src={image}
-                alt="Barra de Palomita Bar"
+                alt="Barra del bar"
                 fill
                 sizes="(min-width: 768px) 480px, 100vw"
                 className="object-cover"
@@ -39,7 +39,7 @@ export function AboutSection({ image }: { image: string | null }) {
           </h2>
           <p className="mt-6 max-w-md text-noche-ink/70">
             Coctelería de barra con oficio, cocina internacional y un punto de sitio japonés.
-            Nacimos en Barakaldo con la idea de un bar sin solemnidad donde cuidar cada detalle:
+            Nacimos con la idea de un bar sin solemnidad donde cuidar cada detalle:
             de la maceración de un cóctel de autor a un roll tempurizado para compartir.
           </p>
           <p className="mt-4 max-w-md text-noche-ink/70">

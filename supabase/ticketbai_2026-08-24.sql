@@ -2,7 +2,7 @@
 -- NO aplicado todavía (a diferencia del resto de ficheros de esta carpeta). Preparado para
 -- revisión antes de ejecutarlo vía MCP en el proyecto Supabase compartido (ukhfaphloxlszomccgde).
 --
--- Contexto: Palomita Bar SL (NIF 22756634C, Barakaldo, Bizkaia) todavía no tiene certificado
+-- Contexto: El negocio (Bizkaia) todavía no tiene certificado
 -- digital ni número de alta-inscripción TBAI. Este esquema deja preparada la numeración
 -- correlativa, el encadenamiento entre facturas y el almacenamiento del fichero TBAI, para que
 -- el día que haya certificado solo haga falta implementar la firma XAdES real (ver

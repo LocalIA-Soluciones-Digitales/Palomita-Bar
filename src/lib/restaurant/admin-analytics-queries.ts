@@ -13,13 +13,13 @@ import { refrescarWeb } from "@/lib/restaurant/refrescar-web";
 // is_developer() OR mi_cliente_id() (resenas). Filtramos por cliente_id
 // igualmente para no depender solo de RLS, siguiendo el mismo patrón que
 // admin-queries.ts.
-const PALOMITA_CLIENTE_ID = process.env.NEXT_PUBLIC_PALOMITA_CLIENTE_ID;
+const CLIENTE_ID = process.env.NEXT_PUBLIC_CLIENTE_ID ?? process.env.NEXT_PUBLIC_PALOMITA_CLIENTE_ID;
 
 function clienteId(): string {
-  if (!PALOMITA_CLIENTE_ID) {
-    throw new Error("Falta NEXT_PUBLIC_PALOMITA_CLIENTE_ID en las variables de entorno.");
+  if (!CLIENTE_ID) {
+    throw new Error("Falta NEXT_PUBLIC_CLIENTE_ID en las variables de entorno.");
   }
-  return PALOMITA_CLIENTE_ID;
+  return CLIENTE_ID;
 }
 
 export async function getVisitasAdmin(desde: Date, hasta: Date): Promise<VisitaAdmin[]> {

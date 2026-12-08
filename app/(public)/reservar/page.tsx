@@ -3,7 +3,7 @@ import { ReservaForm } from "@/components/reservas/ReservaForm";
 
 export const metadata: Metadata = {
   title: "Reservar mesa",
-  description: "Reserva mesa en Palomita Bar, coctelería y picoteo en Barakaldo.",
+  description: "Reserva mesa: coctelería y picoteo.",
 };
 
 export default function ReservarPage() {

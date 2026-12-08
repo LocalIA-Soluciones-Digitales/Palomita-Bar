@@ -1,6 +1,7 @@
 import "server-only";
 import { createSupabaseServiceRoleClient } from "@/lib/supabase/service-role";
 import { errorMessage } from "@/lib/format";
+import { SITE } from "@/lib/constants";
 
 interface PremioParaNotificar {
   comensal_nombre: string | null;
@@ -24,7 +25,7 @@ async function enviarEmail(to: string, premioDescripcion: string, reglaNombre: s
     body: JSON.stringify({
       from,
       to,
-      subject: "Tienes un premio esperándote en Palomita Bar",
+      subject: `Tienes un premio esperándote en ${SITE.name}`,
       text: `Gracias por venir tantas veces. Has conseguido: ${premioDescripcion} (${reglaNombre}). Enséñanos este correo en tu próxima visita para canjearlo.`,
     }),
   });

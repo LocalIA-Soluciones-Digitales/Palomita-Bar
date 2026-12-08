@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/constants";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Palomita Bar",
-    short_name: "Palomita",
-    description: "Coctelería y picoteo con influencia japonesa en Barakaldo.",
+    name: SITE.name,
+    short_name: SITE.name,
+    description: "Demo de web y software de gestión para restaurantes.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

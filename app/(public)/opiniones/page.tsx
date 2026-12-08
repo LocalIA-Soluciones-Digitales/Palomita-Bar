@@ -5,7 +5,7 @@ import { Stars } from "@/components/resenas/Stars";
 
 export const metadata: Metadata = {
   title: "Opiniones",
-  description: "Lee y comparte tu opinión sobre Palomita Bar, coctelería y picoteo en Barakaldo.",
+  description: "Lee y comparte tu opinión sobre nuestra coctelería y picoteo.",
 };
 
 export default async function OpinionesPage() {

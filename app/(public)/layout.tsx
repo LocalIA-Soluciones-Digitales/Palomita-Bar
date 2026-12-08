@@ -18,7 +18,7 @@ const DIA_SCHEMA_ORG: Record<(typeof DIAS_SEMANA)[number], string> = {
 // Script inline mínimo (sin dependencia de props ni datos de usuario) que
 // aplica el tema guardado antes del primer paint, para que el toggle de
 // ThemeToggle no provoque un parpadeo del tema oscuro al cargar la página.
-const THEME_INIT_SCRIPT = `try{if(localStorage.getItem("palomita.tema")==="dia"){document.documentElement.setAttribute("data-theme","dia")}}catch(e){}`;
+const THEME_INIT_SCRIPT = `try{if(localStorage.getItem("demo.tema")==="dia"){document.documentElement.setAttribute("data-theme","dia")}}catch(e){}`;
 
 export default async function PublicLayout({
   children,
@@ -58,7 +58,7 @@ export default async function PublicLayout({
     },
     telephone: SITE.phone,
     sameAs: [SITE.instagram.url],
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://palomita-bar.vercel.app",
+    url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
     openingHoursSpecification,
   };
 

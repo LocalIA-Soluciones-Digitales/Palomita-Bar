@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { SITE } from "@/lib/constants";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { AlertIcon, EyeIcon, EyeOffIcon, LockIcon, MailIcon, RefreshIcon } from "@/components/icons";
 
@@ -57,10 +58,10 @@ export default function AdminLoginPage() {
         <div className="mt-6 rounded-2xl border border-noche-border bg-noche-surface/80 p-8 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-10">
           <div className="text-center">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-noche-primary/30 bg-noche-primary/10">
-              <span className="font-display text-xl text-noche-primary">P</span>
+              <span className="font-display text-xl text-noche-primary">{SITE.name.charAt(0)}</span>
             </div>
             <p className="mt-4 text-xs uppercase tracking-widest2 text-noche-primary">
-              Palomita Bar
+              {SITE.name}
             </p>
             <h1 className="mt-1 font-display text-2xl text-noche-ink">Acceso equipo</h1>
             <p className="mt-1 text-xs text-noche-ink-faint">
@@ -86,7 +87,7 @@ export default function AdminLoginPage() {
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   className="w-full rounded-lg border border-noche-border bg-noche-surface-2 py-2.5 pl-10 pr-3 text-sm text-noche-ink outline-none transition-colors focus:border-noche-primary"
-                  placeholder="tú@palomitabar.com"
+                  placeholder="tú@restaurante.com"
                 />
               </div>
             </div>
@@ -150,7 +151,7 @@ export default function AdminLoginPage() {
         </div>
 
         <p className="mt-6 text-center text-xs text-noche-ink-faint">
-          ¿Problemas para acceder? Contacta con quien gestiona el panel de Palomita Bar.
+          ¿Problemas para acceder? Contacta con quien gestiona el panel.
         </p>
       </div>
     </div>

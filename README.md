@@ -1,11 +1,19 @@
-# Palomita Bar
+# Demo Bar — web y software de gestión para restaurantes
 
-Web y plataforma de pedidos en mesa de Palomita Bar (Barakaldo). Proyecto de
-[LocalIA Soluciones Digitales](https://github.com/LocalIA-Soluciones-Digitales).
+Proyecto de demostración de
+[LocalIA Soluciones Digitales](https://github.com/LocalIA-Soluciones-Digitales): web pública
+de un bar/restaurante ficticio con carta digital, pedidos en mesa por QR, reservas y opiniones,
+más el panel de gestión (TPV de barra y salón, cocina en vivo, carta, mesas, reservas,
+fidelización, informes de ventas y TicketBAI).
+
+Todos los datos del negocio (nombre, NIF, dirección, teléfono, redes) son ficticios y están en
+`SITE` (`src/lib/constants.ts`). Para adaptar la demo a un restaurante real basta con cambiar
+ese objeto, el logo (`public/images/logo.png`, `app/icon.png`, `app/apple-icon.png`) y la carta
+desde el panel.
 
 Ver [`ARCHITECTURE.md`](./ARCHITECTURE.md) para la auditoría de la
 infraestructura compartida (Supabase multi-tenant de LocalIA), el estado
-actual del proyecto y el plan de migraciones propuesto.
+actual del proyecto y las fases de desarrollo.
 
 ## Stack
 
@@ -24,13 +32,7 @@ npm run dev
 Copia `.env.example` a `.env.local` y rellena las variables (ver
 `ARCHITECTURE.md` §7 para el detalle de cada una).
 
-## Estado
-
-Fases 0-9 completas (auditoría, web pública, Supabase, pedidos, cocina en
-vivo, Stripe, administración, seguridad, verificación funcional). En
-producción en `palomita-bar.vercel.app`. Ver `ARCHITECTURE.md` §15 para el
-resumen de qué queda por hacer manualmente (básicamente: dar de alta
-Stripe) y el resto de fases en detalle.
+## Funcionalidad
 
 Web pública con identidad visual oscura y flujo de pedido en mesa con dos
 modos ("juntos" o cada comensal por separado, con reparto de cuenta y pago

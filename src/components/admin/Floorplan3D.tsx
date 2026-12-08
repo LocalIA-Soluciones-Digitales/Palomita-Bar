@@ -3,6 +3,7 @@
 import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
 import { OrbitControls, Text } from "@react-three/drei";
 import * as THREE from "three";
+import { SITE } from "@/lib/constants";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EstadoMesa } from "@/components/admin/SalonBoard";
@@ -690,7 +691,7 @@ function MesaUnida({
 const PUERTA_X = 5;
 const PUERTA_ANCHO = 1.8;
 
-// Logo de neón "Palomita": aro rosa + texto, como el cartel neón real del local.
+// Logo de neón: aro rosa + nombre del local (SITE.name).
 function NeonLogo({
   position,
   rotation = [0, 0, 0],
@@ -715,7 +716,7 @@ function NeonLogo({
         anchorX="center"
         anchorY="middle"
       >
-        Palomita
+        {SITE.name}
       </Text>
       <Text
         position={[0, -0.18, 0.03]}
@@ -890,9 +891,9 @@ function Architecture({ focusZona }: { focusZona: PrefijoZona | null }) {
         <VentanaPersiana position={[-1.55, 0, -0.02]} />
         <VentanaPersiana position={[1.55, 0, -0.02]} />
 
-        {/* Cartel "Palomita Bar" en cursiva sobre la puerta, como el rótulo metálico real */}
+        {/* Rótulo con el nombre del local sobre la puerta */}
         <Text position={[0, 2.75, 0.02]} fontSize={0.32} color="#1c1a1c" anchorX="center" anchorY="middle">
-          Palomita Bar
+          {SITE.name}
         </Text>
 
         {/* Maceta con planta junto a la puerta, como el ficus real de la entrada */}
@@ -1029,7 +1030,7 @@ function AwningTerraza({ position, width }: { position: [number, number, number]
         anchorX="center"
         anchorY="middle"
       >
-        Palomita
+        {SITE.name}
       </Text>
       {/* Postes de soporte del toldo */}
       {[-width / 2 + 0.3, 0, width / 2 - 0.3].map((x, i) => (

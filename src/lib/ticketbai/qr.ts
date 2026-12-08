@@ -2,7 +2,7 @@ import { crc8 } from "@/lib/ticketbai/crc8";
 
 /**
  * URL de la aplicación web de comprobación del QR TBAI, específica por Hacienda Foral
- * (sección 4.3.3). Palomita Bar está en Barakaldo (Bizkaia), así que se usa siempre la de
+ * (sección 4.3.3). El negocio de la demo se asume en Bizkaia, así que se usa siempre la de
  * Bizkaia. La barra final es intencionada: el documento indica que forma parte de la cadena
  * sobre la que se calcula el CRC.
  */

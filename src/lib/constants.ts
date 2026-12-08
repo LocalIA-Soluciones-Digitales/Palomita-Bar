@@ -1,20 +1,24 @@
+// Datos del negocio mostrados en la web, tickets y panel. Es una DEMO: todos los
+// datos son ficticios. Para adaptarla a un restaurante real basta con cambiar este objeto.
 export const SITE = {
-  name: "Palomita Bar",
-  tagline: "Coctelería y picoteo en Barakaldo",
-  nif: "22756634C",
+  name: "Demo Bar",
+  tagline: "Coctelería y picoteo",
+  nif: "B00000000",
   address: {
-    line1: "Gernikako Arbola Etorbidea 6A",
-    postalCode: "48902",
-    city: "Barakaldo",
-    province: "Bizkaia",
+    line1: "Calle Ejemplo 123",
+    postalCode: "28001",
+    city: "Madrid",
+    province: "Madrid",
   },
-  phone: "+34 686 53 03 10",
-  phoneHref: "tel:+34686530310",
+  // Búsqueda que se usa para el mapa y "Cómo llegar" (la dirección de arriba es ficticia).
+  mapQuery: "Madrid, España",
+  phone: "+34 600 000 000",
+  phoneHref: "tel:+34600000000",
   instagram: {
-    handle: "@palomita_bar",
-    url: "https://www.instagram.com/palomita_bar",
+    handle: "@demobar",
+    url: "https://www.instagram.com/",
   },
-  googleReviewsUrl: "https://www.google.com/search?q=Palomita+Bar+Barakaldo+reseñas",
+  googleReviewsUrl: "https://www.google.com/maps",
   // Editable desde /admin/configuracion; este valor es el fallback si no hay horario en BD.
   hoursNote:
     "Lunes a jueves: 9:00–23:30\nViernes: 9:00–3:00\nSábado: 10:00–3:00\nDomingo: 10:00–23:00",

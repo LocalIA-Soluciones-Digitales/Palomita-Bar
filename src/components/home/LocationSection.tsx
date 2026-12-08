@@ -10,9 +10,7 @@ export function LocationSection({ horario }: { horario: string | null }) {
   const semana = parseHorario(horario);
   const textoHorario = semana ? formatearHorarioVisual(semana) : (horario ?? SITE.hoursNote);
 
-  const mapQuery = encodeURIComponent(
-    `${SITE.name} ${SITE.address.line1}, ${SITE.address.postalCode} ${SITE.address.city}`,
-  );
+  const mapQuery = encodeURIComponent(SITE.mapQuery);
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
   const mapsEmbedUrl = `https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`;
 
@@ -108,7 +106,7 @@ export function LocationSection({ horario }: { horario: string | null }) {
 
           <div className="h-72 overflow-hidden rounded-lg border border-noche-border lg:h-[420px]">
             <iframe
-              title="Ubicación de Palomita Bar"
+              title={`Ubicación de ${SITE.name}`}
               src={mapsEmbedUrl}
               loading="lazy"
               className="h-full w-full"

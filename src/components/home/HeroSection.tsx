@@ -46,10 +46,10 @@ export function HeroSection({ image }: { image: string | null }) {
 
       <div className="relative mx-auto flex w-full max-w-2xl flex-col items-center text-center">
         <Image
-          src="/images/logo-palomita.png"
-          alt="Palomita Bar"
-          width={594}
-          height={507}
+          src="/images/logo.png"
+          alt={SITE.name}
+          width={600}
+          height={510}
           priority
           className={`h-28 w-auto drop-shadow-[0_0_36px_rgba(210,67,173,0.55)] transition-all duration-1000 sm:h-36 ${
             loaded ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
@@ -62,7 +62,7 @@ export function HeroSection({ image }: { image: string | null }) {
           }`}
           style={{ transitionDelay: "120ms" }}
         >
-          Palomita Bar
+          {SITE.name}
         </h1>
         <div
           className={`mt-5 flex items-center gap-3 text-xs uppercase tracking-widest2 text-noche-primary transition-all duration-1000 ${

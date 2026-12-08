@@ -18,13 +18,13 @@ import type { EstadoPedido, SiteImages } from "@/lib/restaurant/types";
 import type { PedidoCocina } from "@/lib/restaurant/cocina-types";
 import { refrescarWeb } from "@/lib/restaurant/refrescar-web";
 
-const PALOMITA_CLIENTE_ID = process.env.NEXT_PUBLIC_PALOMITA_CLIENTE_ID;
+const CLIENTE_ID = process.env.NEXT_PUBLIC_CLIENTE_ID ?? process.env.NEXT_PUBLIC_PALOMITA_CLIENTE_ID;
 
 function clienteId(): string {
-  if (!PALOMITA_CLIENTE_ID) {
-    throw new Error("Falta NEXT_PUBLIC_PALOMITA_CLIENTE_ID en las variables de entorno.");
+  if (!CLIENTE_ID) {
+    throw new Error("Falta NEXT_PUBLIC_CLIENTE_ID en las variables de entorno.");
   }
-  return PALOMITA_CLIENTE_ID;
+  return CLIENTE_ID;
 }
 
 export async function getCategoriasAdmin(): Promise<CategoriaAdmin[]> {

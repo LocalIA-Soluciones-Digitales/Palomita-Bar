@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE } from "@/lib/constants";
 import { getCartaClientes, getCategorias } from "@/lib/restaurant/queries";
 import { CategoryMenu } from "@/components/menu/CategoryMenu";
 import { buildMenuJsonLd } from "@/lib/restaurant/menu-jsonld";
@@ -8,7 +9,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Carta",
   description:
-    "Carta de picoteo de Palomita Bar en Barakaldo: rolls, gyozas, tartar, tablas y postres.",
+    "Carta de picoteo: rolls, gyozas, tartar, tablas y postres.",
 };
 
 export default async function CartaPage({
@@ -22,7 +23,7 @@ export default async function CartaPage({
     getCartaClientes(),
   ]);
   const picoteo = categorias.filter((categoria) => categoria.tipo === "comida");
-  const menuJsonLd = buildMenuJsonLd(picoteo, productos, "Carta de picoteo — Palomita Bar");
+  const menuJsonLd = buildMenuJsonLd(picoteo, productos, `Carta de picoteo — ${SITE.name}`);
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-24">

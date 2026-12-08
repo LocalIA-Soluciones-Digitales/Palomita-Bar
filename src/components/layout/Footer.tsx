@@ -4,9 +4,7 @@ import { NAV_LINKS, SITE } from "@/lib/constants";
 import { InstagramIcon, MapPinIcon } from "@/components/icons";
 
 export function Footer() {
-  const mapQuery = encodeURIComponent(
-    `${SITE.name} ${SITE.address.line1}, ${SITE.address.postalCode} ${SITE.address.city}`,
-  );
+  const mapQuery = encodeURIComponent(SITE.mapQuery);
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   return (
@@ -16,13 +14,13 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2.5">
               <Image
-                src="/images/logo-palomita.png"
+                src="/images/logo.png"
                 alt=""
                 width={94}
                 height={80}
                 className="h-9 w-auto"
               />
-              <p className="font-display text-2xl">Palomita Bar</p>
+              <p className="font-display text-2xl">{SITE.name}</p>
             </div>
             <p className="mt-3 text-sm text-noche-ink-muted">{SITE.tagline}</p>
             <a
@@ -81,7 +79,7 @@ export function Footer() {
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-noche-border pt-6">
           <p className="text-xs text-noche-ink-muted">
-            © {new Date().getFullYear()} Palomita Bar · {SITE.address.city}
+            © {new Date().getFullYear()} {SITE.name} · Web y software de gestión de demostración
           </p>
         </div>
       </div>

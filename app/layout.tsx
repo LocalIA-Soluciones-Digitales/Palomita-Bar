@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: `%s — ${SITE.name}`,
   },
   description:
-    "Palomita Bar: coctelería y picoteo con influencia japonesa en Barakaldo. Cócteles, rolls, gyozas, croquetas y tartar en Gernikako Arbola Etorbidea 6A.",
+    "Demo de web y software de gestión para restaurantes: coctelería y picoteo con influencia japonesa. Carta digital, pedidos en mesa, reservas y TPV.",
   openGraph: {
     title: SITE.name,
     description: SITE.tagline,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: "Palomita",
+    title: SITE.name,
     statusBarStyle: "black-translucent",
   },
 };
