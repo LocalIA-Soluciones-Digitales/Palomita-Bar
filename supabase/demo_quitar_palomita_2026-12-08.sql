@@ -16,8 +16,8 @@ where p.id = v.id
   and p.cliente_id = 'e73669e4-7951-41f0-aa9a-16b391d0015c'::uuid;
 
 update public.clientes
-set nombre_negocio = 'Demo Bar',
-    slug = 'demo-bar',
+set nombre_negocio = 'Bar de Cócteles',
+    slug = 'bar-de-cocteles',
     contacto_telefono = null,
     updated_at = now()
 where id = 'e73669e4-7951-41f0-aa9a-16b391d0015c'::uuid;

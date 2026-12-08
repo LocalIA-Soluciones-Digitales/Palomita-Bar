@@ -4,7 +4,7 @@ import { SITE } from "@/lib/constants";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE.name,
-    short_name: SITE.name,
+    short_name: SITE.shortName,
     description: "Demo de web y software de gestión para restaurantes.",
     start_url: "/",
     display: "standalone",

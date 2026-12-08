@@ -1,4 +1,4 @@
--- Reconstrucción completa de la carta de Demo Bar a partir de las
+-- Reconstrucción completa de la carta de Bar de Cócteles a partir de las
 -- categorías reales del TPV (RhynuX): Varios, Cócteles, Combinados,
 -- Refrescos, Vino, Vermouth, Cerveza, Cafés, Orujos, Picoteo, Desayuno.
 --
@@ -13,7 +13,7 @@
 --      (pendiente de fijar precio real) y disponible = true para que se vean
 --      ya en carta mientras se completan los precios desde el panel de gestión.
 
--- Backup de la carta actual de Demo Bar antes de sustituirla
+-- Backup de la carta actual de Bar de Cócteles antes de sustituirla
 create table if not exists restaurant.categorias_backup_20260816 as
   select * from restaurant.categorias where cliente_id = 'e73669e4-7951-41f0-aa9a-16b391d0015c';
 create table if not exists restaurant.productos_backup_20260816 as

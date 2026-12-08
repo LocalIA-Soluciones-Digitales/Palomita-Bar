@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: SITE.name,
+    title: SITE.shortName,
     statusBarStyle: "black-translucent",
   },
 };

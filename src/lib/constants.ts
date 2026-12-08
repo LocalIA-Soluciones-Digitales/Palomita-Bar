@@ -1,7 +1,8 @@
 // Datos del negocio mostrados en la web, tickets y panel. Es una DEMO: todos los
 // datos son ficticios. Para adaptarla a un restaurante real basta con cambiar este objeto.
 export const SITE = {
-  name: "Demo Bar",
+  name: "Bar de Cócteles",
+  shortName: "Cócteles",
   tagline: "Coctelería y picoteo",
   nif: "B00000000",
   address: {
@@ -15,7 +16,7 @@ export const SITE = {
   phone: "+34 600 000 000",
   phoneHref: "tel:+34600000000",
   instagram: {
-    handle: "@demobar",
+    handle: "@bardecocteles",
     url: "https://www.instagram.com/",
   },
   googleReviewsUrl: "https://www.google.com/maps",

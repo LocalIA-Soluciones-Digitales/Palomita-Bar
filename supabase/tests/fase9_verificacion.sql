@@ -25,7 +25,7 @@ declare
   v_historial_count integer;
   v_carta_fantasma jsonb;
 begin
-  select id, site_key into v_cliente_id, v_site_key from public.clientes where slug = 'demo-bar';
+  select id, site_key into v_cliente_id, v_site_key from public.clientes where slug = 'bar-de-cocteles';
   select identificador into v_mesa_identificador from restaurant.mesas
     where cliente_id = v_cliente_id and numero = 1;
   select id, precio_centimos into v_producto_id, v_producto_precio

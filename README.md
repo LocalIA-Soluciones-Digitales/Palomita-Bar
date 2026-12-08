@@ -1,4 +1,4 @@
-# Demo Bar — web y software de gestión para restaurantes
+# Bar de Cócteles — web y software de gestión para restaurantes
 
 Proyecto de demostración de
 [LocalIA Soluciones Digitales](https://github.com/LocalIA-Soluciones-Digitales): web pública

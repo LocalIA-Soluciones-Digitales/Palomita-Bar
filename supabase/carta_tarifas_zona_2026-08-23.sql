@@ -1,4 +1,4 @@
--- Precios por tarifa (barra / salón / terraza) para la carta TPV de Demo Bar
+-- Precios por tarifa (barra / salón / terraza) para la carta TPV de Bar de Cócteles
 -- Generado a partir de fotos del TPV RhynuX (captura 2026-08-22) — 2026-08-23.
 -- Regla observada y documentada en carta_actualizacion_2026-08-16.sql: la tarifa
 -- de terraza es la tarifa de salón + 0,10€ de suplemento en la práctica totalidad
@@ -776,7 +776,7 @@ and not exists (
 --    productos sin tarifa específica) las 3 columnas quedan NULL y la app
 --    debe hacer fallback a precio_centimos.
 
--- 4. Comprobación: productos de Demo Bar que siguen sin tarifas fijadas
+-- 4. Comprobación: productos de Bar de Cócteles que siguen sin tarifas fijadas
 select c.slug as categoria, p.nombre
 from restaurant.productos p
 join restaurant.categorias c on c.id = p.categoria_id

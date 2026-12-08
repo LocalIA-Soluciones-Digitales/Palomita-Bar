@@ -1,4 +1,4 @@
-# Demo Bar (web + software de gestión para restaurantes) — Arquitectura
+# Bar de Cócteles (web + software de gestión para restaurantes) — Arquitectura
 
 Estado: **Fases 0 a 9 completadas.** Quedan acciones puntuales de Fase 10 (dominio propio,
 cuenta de Stripe real) que son decisiones/credenciales del usuario, detalladas en §10.
@@ -117,7 +117,7 @@ infraestructura nueva: sigue siendo un único proyecto Supabase, una única base
 Postgres, un único `clientes` como registro de tenants.
 
 ### 4.1 `public` — núcleo de la plataforma (se reutiliza tal cual, cero cambios de esquema)
-- `clientes` — la demo es una fila nueva (`INSERT`, no `ALTER`): `slug = 'demo-bar'`, `tipo_proyecto = 'web'`. Exactamente para esto existe la tabla.
+- `clientes` — la demo es una fila nueva (`INSERT`, no `ALTER`): `slug = 'bar-de-cocteles'`, `tipo_proyecto = 'web'`. Exactamente para esto existe la tabla.
 - `usuarios_negocio` — staff de la demo se da de alta con `INSERT` usando `rol = 'gestion'`, el único valor que el `CHECK` permite hoy. **No hace falta ampliar ese `CHECK`**: las políticas RLS auditadas (`is_developer() OR cliente_id = mi_cliente_id()`) no leen el valor de `rol`, solo `cliente_id`. Si más adelante hace falta distinguir permisos (p. ej. cocina no debería ver `/admin/ventas`), se resuelve con una tabla nueva `staff_permisos`, no ampliando este `CHECK`.
 - `resenas`, `newsletter_subscribers`, `settings`, `visits`, `error_logs` — mismo esquema, mismo patrón RPC, sin cambios.
 - Los helpers `cliente_id_from_site_key()`, `mi_cliente_id()`, `is_developer()` y el patrón de políticas RLS `is_developer() OR cliente_id = mi_cliente_id()` — se invocan desde cualquier schema (Postgres permite llamadas cross-schema sin restricción), no se modifican.
@@ -151,7 +151,7 @@ Todo lo anterior ya está en el proyecto Supabase compartido:
 - Schema `restaurant` con las 9 tablas, índices y RLS descritos arriba.
 - Trigger de validación de transiciones de estado.
 - Funciones RPC públicas: `get_categorias_publica`, `get_carta_publica`, `validar_mesa`, `crear_pedido_restaurant`, `get_pedido_publico` (todas `SECURITY DEFINER`, resuelven el tenant desde `site_key`, nunca confían en `producto_id`/precio/mesa enviados sin validar contra `restaurant.*`).
-- Demo dada de alta en `public.clientes` (`slug = 'demo-bar'`).
+- Demo dada de alta en `public.clientes` (`slug = 'bar-de-cocteles'`).
 - Carta sembrada en `restaurant.categorias`/`restaurant.productos` con el contenido real del PDF (14 categorías, ~35 productos) y una mesa de prueba (`numero = 1`).
 - `get_advisors` (security) revisado tras aplicar: **sin hallazgos nuevos** más allá del mismo patrón ya aceptado (funciones `SECURITY DEFINER` ejecutables por `anon`, que es el diseño intencionado — ver §3.4).
 - `site_key` de la demo y credenciales públicas guardadas en `.env.local` (no commiteado).
